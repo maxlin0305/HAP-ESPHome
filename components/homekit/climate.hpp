@@ -28,7 +28,8 @@ namespace esphome
 
       static int climate_read(hap_char_t* hc, hap_status_t* status_code, void* serv_priv, void* read_priv) {
         std::string key((char*)serv_priv);
-        climate::Climate* obj = App.get_climate_by_key(static_cast<uint32_t>(std::stoul(key)));
+        climate::Climate* obj = App.get_climate_by_key(static_cast<uint32_t>(std::stoul(key)), 0, false);
+
         hap_val_t state{};
         const char* type = hap_char_get_type_uuid(hc);
         if (!strcmp(type, HAP_CHAR_UUID_CURRENT_HEATING_COOLING_STATE)) {
